@@ -20,15 +20,13 @@ fs::path stageFile(const fs::path& root, const std::string& name) {
 int main() {
     const fs::path root = "course/repo";
 
-    // TODO: write at least three checks with check(condition, "message"):
-    //   1. a top-level file, for example "notes.txt"
-    //   2. a file in a sub-folder, for example "docs/notes.txt"
-    //      (build the expected value with / , not with a string)
-    //   3. that filename() of the result is the file's own name
-    //
-    // Example of the style (it is not one of your three):
-    //   check(stageFile(root, "a.txt").parent_path() == root / ".minigit" / "stage",
-    //         "staged files live in .minigit/stage");
+    check(stageFile(root, "notes.txt") == root / ".minigit" / "stage" / "notes.txt",
+          "top-level file is staged in .minigit/stage");
+    check(stageFile(root, "docs/notes.txt") == root / ".minigit" / "stage" / "docs" / "notes.txt",
+          "file in a subfolder keeps its folder");
+    check(stageFile(root, "docs/notes.txt").filename() == "notes.txt",
+          "filename() is the file's own name");
+    
     (void)root;
 
     if (passes < 3) {

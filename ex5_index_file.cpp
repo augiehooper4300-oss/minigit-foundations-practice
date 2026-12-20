@@ -19,16 +19,17 @@ fs::path metadataDirectory(const fs::path& root) {
 // TODO: return root/.minigit/index.txt. Reuse metadataDirectory(root).
 fs::path indexFile(const fs::path& root) {
     (void)root;
-    return {};   // replace this line
+    return metadataDirectory(root) / "index.txt";
 }
 
 int main() {
     const fs::path root = "course/repo";
+    const fs::path teamRoot = "course/team/repo";
     check(indexFile(root) == root / ".minigit" / "index.txt", "index file for course/repo");
     check(indexFile(root).filename() == "index.txt", "file name is index.txt");
     check(indexFile(root).parent_path() == metadataDirectory(root), "index file is inside .minigit");
+    check(indexFile(teamRoot) == teamRoot / ".minigit" / "index.txt", "index file for course/team/repo");
 
-    // TODO: add one check of your own for the root "course/team/repo".
 
     return failures == 0 ? 0 : 1;
 }
